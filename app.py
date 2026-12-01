@@ -133,7 +133,15 @@ with col_v1:
         0.0,
     )
     fig1, ax1 = plt.subplots(figsize=(6, 4))
-    sns.barplot(data=dept_summary, x="Department", y="tasa_rotacion", hue="Department", palette="Blues_d", legend=False, ax=ax1)
+    sns.barplot(
+        data=dept_summary,
+        x="Department",
+        y="tasa_rotacion",
+        hue="Department",
+        palette="Blues_d",
+        legend=False,
+        ax=ax1,
+    )
     ax1.set_ylabel("Tasa de rotación (%)")
     ax1.set_xlabel("Departamento")
     ax1.set_title("Rotación según departamento (según filtro activo)")
@@ -230,7 +238,15 @@ with exec_c1:
         .reset_index(name="Tasa_Rotacion_Pct")
     )
     fig_e1, ax_e1 = plt.subplots(figsize=(6, 3.8))
-    sns.barplot(data=ot_rate_df, x="OverTime", y="Tasa_Rotacion_Pct", hue="OverTime", palette="Oranges", legend=False, ax=ax_e1)
+    sns.barplot(
+        data=ot_rate_df,
+        x="OverTime",
+        y="Tasa_Rotacion_Pct",
+        hue="OverTime",
+        palette="Oranges",
+        legend=False,
+        ax=ax_e1,
+    )
     ax_e1.set_title("¿Qué encontré? Rotación según horas extra (%)")
     ax_e1.set_xlabel("¿Realiza horas extra? (OverTime)")
     ax_e1.set_ylabel("% de colaboradores que salen")
@@ -247,8 +263,19 @@ with exec_c2:
         .reset_index()
     )
     fig_e2, ax_e2 = plt.subplots(figsize=(6, 3.8))
-    sns.barplot(data=inc_mean_df, x="Attrition", y="MonthlyIncome", hue="Attrition", palette="Teal", legend=False, ax=ax_e2)
+    sns.barplot(
+        data=inc_mean_df,
+        x="Attrition",
+        y="MonthlyIncome",
+        hue="Attrition",
+        palette="Teal",
+        legend=False,
+        ax=ax_e2,
+    )
     ax_e2.set_title("¿Qué significa? Ingreso mensual promedio según rotación")
     ax_e2.set_xlabel("Rotación (No = Permanece, Yes = Sale)")
     ax_e2.set_ylabel("Ingreso mensual promedio")
-    for
+    for c in ax_e2.containers:
+        ax_e2.bar_label(c, fmt="$%.0f", padding=3)
+    plt.tight_layout()
+    st.pyplot(fig_e2)
